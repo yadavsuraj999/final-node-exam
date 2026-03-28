@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= recipe.title %> - Culinaire</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('navbar') %>
+
+    <div class="container" style="max-width: 900px;">
+        <div class="recipeDetail">
+            <img src="<%= recipe.image %>" alt="<%= recipe.title %>" class="detailImage">
+            
+            <header>
+                <h1><%= recipe.title %></h1>
+                <p class="author">By <strong><%= recipe.createdBy.username %></strong> | Shared on <%= recipe.createdAt.toDateString() %></p>
+            </header>
+
+            <section class="ingredients">
+                <h2>Ingredients</h2>
+                <p style="white-space: pre-line; background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--secondary);">
+                    <%= recipe.ingredients %>
+                </p>
+            </section>
+
+            <section class="instructions">
+                <h2>Instructions</h2>
+                <p style="white-space: pre-line; background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--primary);">
+                    <%= recipe.instructions %>
+                </p>
+            </section>
+
+            <section class="commentSection">
+                <h2>Culinary Conversations</h2>
+                <div class="commentsList">
+                    <% if (recipe.comments && recipe.comments.length > 0) { %>
+                        <% recipe.comments.forEach(comment => { %>
+                            <div class="commentCard">
+                                <p><strong><%= comment.user.username %></strong> <small style="color: #999;">(<%= comment.createdAt.toDateString() %>)</small></p>
+                                <p><%= comment.content %></p>
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <p>No comments yet. Share your thoughts!</p>
+                    <% } %>
+                </div>
+
+                <% if (user) { %>
+                <form action="/recipe/<%= recipe._id %>/comment" method="POST" style="margin-top: 2rem;">
+                    <div class="form-group">
+                        <label for="content">Add a Comment</label>
+                        <textarea id="content" name="content" rows="3" placeholder="What do you think of this recipe?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Post Comment</button>
+                </form>
+                <% } %>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share a New Recipe - Culinaire</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('navbar') %>
+
+    <div class="container" style="max-width: 800px;">
+        <div class="form-card">
+            <h1>Create a Culinary Masterpiece</h1>
+            <p style="margin-bottom: 2rem;">Share your unique recipe with our global community.</p>
+
+            <form action="/recipe/new" method="POST">
+                <div class="form-group">
+                    <label for="title">Recipe Title</label>
+                    <input type="text" id="title" name="title" placeholder="e.g., Saffron Infused Sea Bass" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Image URL</label>
+                    <input type="url" id="image" name="image" placeholder="https://images.unsplash.com/..." value="">
+                </div>
+
+                <div class="form-group">
+                    <label for="ingredients">Ingredients (Separate with commas or newlines)</label>
+                    <textarea id="ingredients" name="ingredients" rows="5" placeholder="List all ingredients here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructions">Instructions (Step by step)</label>
+                    <textarea id="instructions" name="instructions" rows="10" placeholder="Describe the process..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; cursor: pointer;">Post Recipe</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

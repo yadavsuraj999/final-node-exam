@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Recipes - Culinaire</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('navbar') %>
+
+    <div class="container">
+        <header style="margin-bottom: 3rem;">
+            <h1>My Kitchen Archive</h1>
+            <p>Managing recipes created by you.</p>
+        </header>
+
+        <div class="recipe-grid">
+            <% if (recipes && recipes.length > 0) { %>
+                <% recipes.forEach(recipe => { %>
+                    <div class="recipe-card">
+                        <img src="<%= recipe.image %>" alt="<%= recipe.title %>" class="recipe-image">
+                        <div class="recipe-content">
+                            <h3 class="recipe-title"><%= recipe.title %></h3>
+                            <p class="recipe-date">Shared on <%= recipe.createdAt.toDateString() %></p>
+                            <a href="/recipe/<%= recipe._id %>" class="btn-primary" style="display: inline-block; margin-top: 1rem;">View & Manage</a>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+                    <p>You haven't shared any recipes yet!</p>
+                    <a href="/recipe/new" class="btn-primary">Share Your First Recipe</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

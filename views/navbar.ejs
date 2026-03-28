@@ -1,0 +1,20 @@
+<nav>
+    <div class="nav-container">
+        <a href="/" class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/><ellipse cx="12" cy="12" rx="10" ry="5"/><ellipse cx="12" cy="12" rx="5" ry="10"/></svg>
+            Culinaire
+        </a>
+        <div class="nav-links">
+            <% if (user) { %>
+                <a href="/">All Recipes</a>
+                <a href="/my-recipes">My Recipes</a>
+                <a href="/recipe/new" class="btn-primary">Post Recipe</a>
+                <span style="color: #666; font-size: 0.9rem">Hi, <%= user.username %></span>
+                <a href="/logout">Logout</a>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/register" class="btn-primary">Join Club</a>
+            <% } %>
+        </div>
+    </div>
+</nav>
